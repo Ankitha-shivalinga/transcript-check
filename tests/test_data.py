@@ -224,3 +224,10 @@ def test_merit_group_id_is_stable_and_tells_formats_apart():
     assert data.merit_group_id(numeric) == data.merit_group_id(numeric)
     assert data.merit_group_id(numeric) != data.merit_group_id(lettered)
     assert data.merit_group_id("not json") == "merit-unknown"
+
+
+def test_merit_group_id_ignores_subjects():
+    # Subjects change per student, so two pages from one template must match.
+    a = json.dumps({"gt_parse": {"year_9": [{"subject": "Greek", "grade": "50"}]}})
+    b = json.dumps({"gt_parse": {"year_9": [{"subject": "Latin", "grade": "71"}]}})
+    assert data.merit_group_id(a) == data.merit_group_id(b) == "merit-number-y9"
