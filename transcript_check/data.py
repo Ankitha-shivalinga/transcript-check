@@ -139,8 +139,10 @@ def _save(img: Image.Image, path: Path) -> None:
 def merit_group_id(ground_truth: str) -> str:
     """Approximate the MERIT school template from a page's ground truth.
 
-    MERIT does not name the school. Each school has its own grade format and
-    its own subject list for a year, so those two together stand in for the
+    MERIT does not name the school. The subjects on a page change from student
+    to student, so they cannot identify a school. What a school's template
+    fixes is the grade format (plain numbers or letter plus number) and which
+    school years the page covers, so those two together stand in for the
     template. Pages from one group never go into two splits.
     """
     try:
@@ -149,18 +151,15 @@ def merit_group_id(ground_truth: str) -> str:
         return "merit-unknown"
     if not parse:
         return "merit-unknown"
-    first_year = sorted(parse)[0]
-    rows = parse[first_year] or []
-    subjects = sorted({str(r.get("subject", "")).strip().lower() for r in rows})
-    grades = [str(r.get("grade", "")) for r in rows]
+    years = sorted(parse)
+    grades = [str(r.get("grade", "")) for y in years for r in (parse[y] or [])]
     if all(g.replace(".", "", 1).isdigit() for g in grades if g):
         style = "number"
     elif any("-" in g and any(c.isdigit() for c in g) for g in grades):
         style = "letter+number"
     else:
         style = "letter"
-    key = json.dumps([first_year, style, subjects])
-    return "merit-" + hashlib.sha1(key.encode()).hexdigest()[:8]
+    return f"merit-{style}-{'+'.join(y.replace('year_', 'y') for y in years)}"
 
 
 def _iter_merit(settings: DataSettings) -> Iterable[dict]:
