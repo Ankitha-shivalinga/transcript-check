@@ -32,12 +32,13 @@ Binary image classification of one uploaded page: transcript (1) or not a transc
 - **Getting it:** `python -m transcript_check.data` rebuilds everything the same way for every member. Images are not committed.
 - **Known at prediction time:** only the page image. `source`, `kind` and `group_id` describe how a page was made and are never model inputs.
 - **Privacy:** no real person or document. No real transcripts and no HRPA data. The public HRPA list of required documents was used only to choose the negative kinds.
-- **Proof that we opened it:** [TODO P1: replace with the output of the full build] Synthetic-only build: 800 rows, 7 columns, 265 groups, splits 475 / 162 / 163. The MERIT viewer shows 1654 × 2339 pages with a `ground_truth` JSON of subjects and grades. First rows:
+- **Proof that we opened it:** full build with seed 42: 1,200 rows, 7 columns, 275 groups (10 MERIT, 265 drawn), 600 transcripts and 600 non-transcripts. Split: train 687, val 272, test 241. MERIT pages are 1654 × 2339 with a `ground_truth` JSON of subjects and grades. First rows:
 
 ```
-doc_id  path                   label  source  kind        group_id                 split
-s0001   data/images/s0001.png  1      synth   transcript  synth-transcript-L1-S07  train
-s0002   data/images/s0002.png  1      synth   transcript  synth-transcript-L0-S00  train
+doc_id  path                   label  source  kind        group_id                    split
+m0001   data/images/m0001.png  1      merit   transcript  merit-number-y9             train
+m0002   data/images/m0002.png  1      merit   transcript  merit-letter+number-y10+y9  train
+m0003   data/images/m0003.png  1      merit   transcript  merit-number-y11            train
 ```
 
 ## Success
