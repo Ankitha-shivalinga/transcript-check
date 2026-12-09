@@ -68,4 +68,4 @@ Checking whether a transcript is authentic or forged (named as a next step in th
 
 ## Capstone link
 
-[TODO: confirm with the team] A candidate for HRPA, whose registration process asks applicants for an unofficial transcript, a course registration or a letter from their school.
+HRPA offers four registration types (Practitioner, Student, Allied Professional, and Internationally Educated Professional). In the Student type, applicants submit one of three documents: a copy of their course registration, a letter from their school, or an unofficial transcript. Our project covers only the Student type and only the transcript. It does not cover predicting whether a document is authentic, which we expect to explore in the real capstone project.
