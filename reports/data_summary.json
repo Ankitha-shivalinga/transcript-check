@@ -1,0 +1,37 @@
+{
+  "rows": 1200,
+  "by_label": {
+    "0": 600,
+    "1": 600
+  },
+  "by_split_label": {
+    "test/0": 122,
+    "test/1": 119,
+    "train/0": 359,
+    "train/1": 328,
+    "val/0": 119,
+    "val/1": 153
+  },
+  "by_source_label": {
+    "merit/1": 400,
+    "synth/0": 600,
+    "synth/1": 200
+  },
+  "by_kind": {
+    "course_registration": 90,
+    "cover_letter": 80,
+    "enrolment_verification": 90,
+    "invoice": 80,
+    "resume": 80,
+    "school_letter": 90,
+    "transcript": 600,
+    "tuition_statement": 90
+  },
+  "groups": 275,
+  "groups_by_source": {
+    "merit": 10,
+    "synth": 265
+  },
+  "fingerprint": "effd1e99c56ad53625aec5fd2f2e348f397c7bd35a48f6e4102a10028c656c9e",
+  "synth_only": false
+}
