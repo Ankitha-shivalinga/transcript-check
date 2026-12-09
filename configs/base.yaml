@@ -2,6 +2,19 @@
 # Any value can be replaced with an environment variable, for example TCHECK_N_MERIT=100.
 seed: 42
 
+# Model settings, read by transcript_check/config.py
+n_seeds: 3
+model: classical                        # majority | keyword | classical | hf_image | hf_text
+threshold: 0.5
+ocr_lang: eng
+max_features: 20000
+C: 1.0
+max_iter: 1000
+experiment: transcript-check
+tracking_dir: runs
+reports_dir: reports
+registry_dir: registry
+
 data:
   images_dir: data/images
   manifest_path: data/manifest.csv
