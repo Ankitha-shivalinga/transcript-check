@@ -1,0 +1,19 @@
+# Settings for Transcript Check. Code reads these; no numbers are typed into code.
+# Any value can be replaced with an environment variable, for example TCHECK_N_MERIT=100.
+seed: 42
+
+data:
+  images_dir: data/images
+  manifest_path: data/manifest.csv
+  fingerprint_path: data/fingerprint.json
+  summary_path: reports/data_summary.json
+  stub_dir: data/stub
+  merit_dataset: de-Rodrigo/merit       # synthetic school grade reports, MIT licence
+  merit_config: en-digital-seq          # English, clean digital pages
+  merit_split: train
+  n_merit: 400                          # positives from MERIT
+  n_synth_transcripts: 200              # positives we draw ourselves
+  n_synth_negatives: 600                # non-transcripts we draw ourselves
+  hard_negative_share: 0.6              # letters, registrations, verifications, fee statements
+  image_long_side: 1400                 # pixels on the long side after resizing
+  split_fractions: {train: 0.6, val: 0.2, test: 0.2}
