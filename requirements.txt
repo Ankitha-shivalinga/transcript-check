@@ -5,4 +5,8 @@ numpy==2.4.6
 pillow==13.0.0
 pyyaml==6.0.4
 datasets==5.2.0
-# P2 (scikit-learn), P3 (torch / transformers), P4 (gradio) add theirs below
+# P2 (config, OCR, baselines, classical model)
+scikit-learn==1.9.1
+joblib==1.6.0
+pytesseract==0.3.13
+# P3 (torch / transformers), P4 (gradio) add theirs below

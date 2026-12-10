@@ -10,7 +10,7 @@ Four members, own problem, built to pitch to HRPA (Human Resources Professionals
 | --- | --- | --- |
 | Ankitha Shivalinga | Ankitha-shivalinga | P1 Data and scope: SCOPE.md, DATA.md, `data.py`, `synth.py`, data tests |
 | Gurleen Sran | srangurleen-cnd | [TODO: P2, P3 or P4] |
-| Yule Kwon | yule-k | [TODO: P2, P3 or P4] |
+| Yule Kwon | yule-k | P2 Config, tracking, baselines, classical model: `config.py`, `tracking.py`, `ocr.py`, `baselines.py`, `classical.py` and their tests |
 | Amr Mohamed | [TODO] | [TODO: P2, P3 or P4] |
 
 ## Problem and user

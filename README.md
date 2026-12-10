@@ -8,7 +8,7 @@ AIGC 5005 Final Project (Capstone Feasibility Prototype), team Insight Flow AI.
 | Member | GitHub | Part |
 | --- | --- | --- |
 | Ankitha Shivalinga | Ankitha-shivalinga | P1 Data and scope |
-| [TODO] | [TODO] | P2 Config, tracking, baselines, classical model |
+| Yule Kwon | yule-k | P2 Config, tracking, baselines, classical model |
 | [TODO] | [TODO] | P3 Hugging Face models, evaluation, CLI |
 | [TODO] | [TODO] | P4 Registry, predictor, app, deployment |
 
