@@ -33,6 +33,15 @@ class Config:
     tracking_dir: str = "runs"
     reports_dir: str = "reports"
     registry_dir: str = "registry"
+    hf_image_model: str = "microsoft/dit-base-finetuned-rvlcdip"
+    hf_text_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    hf_text_max_len: int = 256
+    head_C: float = 1.0
+    embed_cache: str = "data/embeddings"
+    tie_margin: float = 0.01
+    max_predict_seconds: float = 5.0
+    cross_train_source: str = "synth"
+    cross_eval_source: str = "merit"
 
     def validate(self):
         if self.model not in MODELS:
@@ -48,6 +57,12 @@ class Config:
         if self.max_iter < 1:
             raise ValueError(f"max_iter must be at least 1, got {self.max_iter}")
         return self
+        if not 0 <= self.tie_margin <= 1:
+            raise ValueError(f"tie_margin must be between 0 and 1, got {self.tie_margin}")
+        if self.max_predict_seconds <= 0:
+            raise ValueError(
+                f"max_predict_seconds must be above 0, got {self.max_predict_seconds}"
+            )
 
     def as_dict(self):
         return asdict(self)
