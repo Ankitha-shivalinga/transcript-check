@@ -25,6 +25,7 @@ class Config:
     model: str = "classical"
     threshold: float = 0.5  # a score at or above this is labelled "transcript"
     ocr_lang: str = "eng"  # Tesseract language
+    ocr_cache: str = "data/ocr_text.json"  # saved OCR text, one entry per doc_id
     max_features: int = 20000  # TF-IDF: size of the vocabulary
     C: float = 1.0  # logistic regression: inverse regularization strength
     max_iter: int = 1000  # logistic regression: steps allowed to converge

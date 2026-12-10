@@ -7,6 +7,7 @@ n_seeds: 3
 model: classical                        # majority | keyword | classical | hf_image | hf_text
 threshold: 0.5
 ocr_lang: eng
+ocr_cache: data/ocr_text.json
 max_features: 20000
 C: 1.0
 max_iter: 1000

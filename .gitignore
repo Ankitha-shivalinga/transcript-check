@@ -5,6 +5,7 @@
 data/images/
 data/manifest.csv
 data/fingerprint.json
+data/ocr_text.json
 # data/stub/ IS committed so P2-P4 can code against it
 
 # Runs and caches
@@ -17,5 +18,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+.vscode/
 
 # Do NOT ignore registry/ or reports/
