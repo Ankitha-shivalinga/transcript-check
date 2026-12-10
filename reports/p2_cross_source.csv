@@ -1,0 +1,10 @@
+model,seed,merit_recall,synth_val_f1,synth_val_recall,synth_val_precision
+majority,42,0.0,0.0,0.0,0.0
+majority,43,0.0,0.0,0.0,0.0
+majority,44,0.0,0.0,0.0,0.0
+keyword,42,0.64,0.7429,1.0,0.5909
+keyword,43,0.64,0.7429,1.0,0.5909
+keyword,44,0.64,0.7429,1.0,0.5909
+classical,42,0.0,1.0,1.0,1.0
+classical,43,0.0,1.0,1.0,1.0
+classical,44,0.0,1.0,1.0,1.0
