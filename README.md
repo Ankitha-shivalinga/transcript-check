@@ -17,7 +17,14 @@ AIGC 5005 Final Project (Capstone Feasibility Prototype), team Insight Flow AI.
 ```bash
 conda env create -f environment.yml
 conda activate transcript-check
+tesseract --version        # the OCR program, installed by environment.yml
 ```
+
+If you already have the environment, update it after pulling changes to environment.yml:
+```
+conda env update -f environment.yml
+```
+**Windows: Tesseract cannot find `eng.traineddata`.** Conda installs the language files in the environment's `share\tessdata` folder, but Tesseract may not look there. Set the environment variable `TESSDATA_PREFIX` to that folder (for example `C:\Users\<you>\miniconda3\envs\transcript-check\share\tessdata`), then check that `tesseract --list-langs` lists `eng`. macOS needs no extra step.
 
 ## Data
 
