@@ -33,8 +33,7 @@ class HFTextModel(FrozenBackboneClassifier):
     def _items(self, df):
         if "text" not in df.columns:
             raise ValueError(
-                "The text model needs a 'text' column. "
-                "Add it with ocr.add_text(df, ...)."
+                "The text model needs a 'text' column. Add it with ocr.add_text(df, ...)."
             )
         texts = df["text"].fillna("").astype(str).tolist()
         return texts, [text_key(t, str(self.max_len)) for t in texts]

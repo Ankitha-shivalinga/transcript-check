@@ -36,16 +36,12 @@ class EmbeddingCache:
         self.vectors: dict[str, np.ndarray] = {}
         if self.path.exists():
             with np.load(self.path) as data:
-                self.vectors = dict(
-                    zip(data["keys"].tolist(), data["vecs"], strict=True)
-                )
+                self.vectors = dict(zip(data["keys"].tolist(), data["vecs"], strict=True))
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         keys = np.array(list(self.vectors), dtype=str)
-        vecs = (
-            np.stack(list(self.vectors.values())) if self.vectors else np.zeros((0, 1))
-        )
+        vecs = np.stack(list(self.vectors.values())) if self.vectors else np.zeros((0, 1))
         np.savez(self.path, keys=keys, vecs=vecs)
 
 
@@ -114,9 +110,7 @@ class FrozenBackboneClassifier:
 
     def predict_proba(self, df) -> np.ndarray:
         if self._head is None:
-            raise RuntimeError(
-                "This model has not been fitted yet. Call fit(train) first."
-            )
+            raise RuntimeError("This model has not been fitted yet. Call fit(train) first.")
         return self._head.predict_proba(self.embed(df))[:, 1]
 
     def __getstate__(self):

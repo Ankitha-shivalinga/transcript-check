@@ -60,9 +60,7 @@ class Config:
         if not 0 <= self.tie_margin <= 1:
             raise ValueError(f"tie_margin must be between 0 and 1, got {self.tie_margin}")
         if self.max_predict_seconds <= 0:
-            raise ValueError(
-                f"max_predict_seconds must be above 0, got {self.max_predict_seconds}"
-            )
+            raise ValueError(f"max_predict_seconds must be above 0, got {self.max_predict_seconds}")
 
     def as_dict(self):
         return asdict(self)
