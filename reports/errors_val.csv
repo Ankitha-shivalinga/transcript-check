@@ -1,0 +1,11 @@
+doc_id,source,kind,group_id,label,score,error
+s0234,synth,course_registration,synth-course_registration-L2-S05,0,0.105349265,0.10534926503896713
+s0014,synth,transcript,synth-transcript-L2-S10,1,0.93504775,0.06495225429534912
+s0187,synth,transcript,synth-transcript-L0-S08,1,0.93913347,0.06086653470993042
+s0110,synth,transcript,synth-transcript-L2-S10,1,0.95054275,0.04945725202560425
+s0088,synth,transcript,synth-transcript-L0-S08,1,0.96035117,0.03964883089065552
+s0020,synth,transcript,synth-transcript-L2-S10,1,0.9654076,0.034592390060424805
+s0011,synth,transcript,synth-transcript-L0-S07,1,0.96636456,0.03363543748855591
+s0486,synth,course_registration,synth-course_registration-L2-S05,0,0.026015028,0.0260150283575058
+s0159,synth,transcript,synth-transcript-L2-S09,1,0.977182,0.022818028926849365
+s0470,synth,course_registration,synth-course_registration-L2-S05,0,0.014022277,0.014022276736795902

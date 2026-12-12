@@ -1,0 +1,6 @@
+approach,kind,f1_mean,f1_min,f1_max,recall_mean,recall_min,recall_max,precision_mean,accuracy_mean,cross_source_recall,seconds_per_prediction,tied,chosen
+majority,baseline,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4375,0.0,0.789,False,False
+keyword_rule,baseline,0.9189,0.9189,0.9189,1.0,1.0,1.0,0.85,0.9007,0.64,0.815,False,False
+classical_tfidf,model,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.599,True,False
+hf_image_dit,model,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2062,0.478,True,True
+hf_text_minilm,model,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.12,0.629,True,False
