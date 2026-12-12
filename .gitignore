@@ -6,6 +6,7 @@ data/images/
 data/manifest.csv
 data/fingerprint.json
 data/ocr_text.json
+data/embeddings/
 # data/stub/ IS committed so P2-P4 can code against it
 
 # Runs and caches
