@@ -15,6 +15,15 @@ experiment: transcript-check
 tracking_dir: runs
 reports_dir: reports
 registry_dir: registry
+hf_image_model: microsoft/dit-base-finetuned-rvlcdip
+hf_text_model: sentence-transformers/all-MiniLM-L6-v2
+hf_text_max_len: 256
+head_C: 1.0
+embed_cache: data/embeddings
+tie_margin: 0.01
+max_predict_seconds: 5.0
+cross_train_source: synth
+cross_eval_source: merit
 
 data:
   images_dir: data/images
