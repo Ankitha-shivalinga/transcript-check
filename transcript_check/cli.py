@@ -237,7 +237,7 @@ def main(argv=None) -> None:
         ocr_fn=lambda image: ocr.extract_text(image),
         open_image=lambda path: Image.open(path).convert("RGB"),
         fingerprint=fingerprint(manifest),
-        log_run=RunLog().record,
+        log_run=RunLog(cfg.tracking_dir).record,
         save_version=save_version,
         explore=args.explore,
     )
