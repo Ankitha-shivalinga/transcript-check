@@ -58,6 +58,18 @@ def build_demo(predictor):
     return demo
 
 
+try:  # On a ZeroGPU Space the runtime needs one @spaces.GPU function to start.
+    import spaces
+
+    @spaces.GPU
+    def _zero_gpu_check():
+        """Never called: the model runs on CPU, well under the 5-second limit."""
+        return None
+
+except ImportError:  # laptops and CPU Spaces do not have the spaces package
+    pass
+
+
 def warm_up(predictor):
     """Score one blank page so the backbone and OCR load before the first visitor."""
     seconds = predictor.timed_predict(Image.new("L", (850, 1100), 255))[1]
