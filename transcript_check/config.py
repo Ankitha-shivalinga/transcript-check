@@ -33,6 +33,7 @@ class Config:
     tracking_dir: str = "runs"
     reports_dir: str = "reports"
     registry_dir: str = "registry"
+    cross_min_precision: float = 0.80
 
     def validate(self):
         if self.model not in MODELS:
@@ -47,6 +48,20 @@ class Config:
             raise ValueError(f"max_features must be at least 1, got {self.max_features}")
         if self.max_iter < 1:
             raise ValueError(f"max_iter must be at least 1, got {self.max_iter}")
+        return self
+        if not 0 <= self.tie_margin <= 1:
+            raise ValueError(
+                f"tie_margin must be between 0 and 1, got {self.tie_margin}"
+            )
+        if self.max_predict_seconds <= 0:
+            raise ValueError(
+                f"max_predict_seconds must be above 0, got {self.max_predict_seconds}"
+            )
+        if not 0 <= self.cross_min_precision <= 1:
+            raise ValueError(
+                f"cross_min_precision must be between 0 and 1, "
+                f"got {self.cross_min_precision}"
+            )
         return self
 
     def as_dict(self):
