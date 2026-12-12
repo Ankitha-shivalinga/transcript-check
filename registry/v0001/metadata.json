@@ -1,0 +1,138 @@
+{
+  "approach": "hf_image_dit",
+  "backbone": "microsoft/dit-base-finetuned-rvlcdip",
+  "settings": {
+    "seed": 42,
+    "n_seeds": 3,
+    "model": "classical",
+    "threshold": 0.5,
+    "ocr_lang": "eng",
+    "ocr_cache": "data/ocr_text.json",
+    "max_features": 20000,
+    "C": 1.0,
+    "max_iter": 1000,
+    "experiment": "transcript-check",
+    "tracking_dir": "runs",
+    "reports_dir": "reports",
+    "registry_dir": "registry",
+    "hf_image_model": "microsoft/dit-base-finetuned-rvlcdip",
+    "hf_text_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "hf_text_max_len": 256,
+    "head_C": 1.0,
+    "embed_cache": "data/embeddings",
+    "tie_margin": 0.01,
+    "max_predict_seconds": 5.0,
+    "cross_train_source": "synth",
+    "cross_eval_source": "merit",
+    "cross_min_precision": 0.8
+  },
+  "fingerprint": "effd1e99c56ad53625aec5fd2f2e348f397c7bd35a48f6e4102a10028c656c9e",
+  "metrics": {
+    "validation": {
+      "approach": "hf_image_dit",
+      "kind": "model",
+      "f1_mean": 1.0,
+      "f1_min": 1.0,
+      "f1_max": 1.0,
+      "recall_mean": 1.0,
+      "recall_min": 1.0,
+      "recall_max": 1.0,
+      "precision_mean": 1.0,
+      "accuracy_mean": 1.0,
+      "cross_source_recall": 0.2062,
+      "seconds_per_prediction": 0.414,
+      "tied": true,
+      "chosen": true
+    },
+    "test": {
+      "f1": 0.9958,
+      "recall": 0.9916,
+      "precision": 1.0,
+      "accuracy": 0.9959,
+      "false_alarms": 0,
+      "missed": 1,
+      "pr_auc": 0.9999
+    }
+  },
+  "baselines": {
+    "validation": [
+      {
+        "approach": "majority",
+        "kind": "baseline",
+        "f1_mean": 0.0,
+        "f1_min": 0.0,
+        "f1_max": 0.0,
+        "recall_mean": 0.0,
+        "recall_min": 0.0,
+        "recall_max": 0.0,
+        "precision_mean": 0.0,
+        "accuracy_mean": 0.4375,
+        "cross_source_recall": 0.0,
+        "seconds_per_prediction": 1.241,
+        "tied": false,
+        "chosen": false
+      },
+      {
+        "approach": "keyword_rule",
+        "kind": "baseline",
+        "f1_mean": 0.9189,
+        "f1_min": 0.9189,
+        "f1_max": 0.9189,
+        "recall_mean": 1.0,
+        "recall_min": 1.0,
+        "recall_max": 1.0,
+        "precision_mean": 0.85,
+        "accuracy_mean": 0.9007,
+        "cross_source_recall": 0.64,
+        "seconds_per_prediction": 1.422,
+        "tied": false,
+        "chosen": false
+      }
+    ],
+    "test": {
+      "majority": {
+        "f1": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "accuracy": 0.5062,
+        "false_alarms": 0,
+        "missed": 119,
+        "pr_auc": 0.4938
+      },
+      "keyword_rule": {
+        "f1": 0.419,
+        "recall": 0.3697,
+        "precision": 0.4835,
+        "accuracy": 0.4938,
+        "false_alarms": 47,
+        "missed": 75,
+        "pr_auc": 0.7796
+      }
+    }
+  },
+  "tied": [
+    "classical_tfidf",
+    "hf_image_dit",
+    "hf_text_minilm"
+  ],
+  "git_commit": "8eb5b3c",
+  "version": "v0001",
+  "created": "2026-12-12T17:51:29",
+  "model_class": "HFImageModel",
+  "uses_image": true,
+  "uses_text": false,
+  "threshold": 0.5,
+  "ocr_lang": "eng",
+  "model_file": "model.joblib",
+  "model_sha256": "765a5e3f115d47131b7db54ef7c52d13c5449c459464240b383256bffb72b1f9",
+  "libraries": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pillow": "13.0.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0"
+  }
+}
