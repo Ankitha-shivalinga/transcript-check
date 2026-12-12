@@ -74,11 +74,12 @@ def test_tied_candidates_follow_the_margin(margin, expected):
     assert tied_candidates(rows, margin) == expected
 
 
-def row(name, f1, cross, seconds, kind="model"):
+def row(name, f1, cross, seconds, kind="model", precision=1.0):
     return {
         "approach": name,
         "kind": kind,
         "f1_mean": f1,
+        "precision_mean": precision,
         "cross_source_recall": cross,
         "seconds_per_prediction": seconds,
     }
@@ -140,3 +141,15 @@ def test_final_scores_cannot_be_redone_for_a_new_choice():
     guard_final({"chosen": "hf_image"}, "hf_image")
     with pytest.raises(SystemExit, match="used once"):
         guard_final({"chosen": "classical"}, "hf_image")
+
+
+@pytest.mark.parametrize(
+    ("precision_of_a", "winner"),
+    [(0.60, "b"), (0.79, "b"), (0.80, "a"), (0.95), "a"],
+)
+def test_cross_source_recall_only_counts_with_enough_precision(precision_of_a, winner):
+    rows = [
+        row("a", 1.0, 1.0, 0.5, precision=precision_of_a),
+        row("b", 1.0, 0.4, 0.5, precision=0.95),
+    ]
+    assert choose(rows, 0.01, 5.0, 0.80)["approach"] == winner

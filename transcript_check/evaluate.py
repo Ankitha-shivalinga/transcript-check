@@ -56,13 +56,20 @@ def tied_candidates(rows: list[dict], margin: float, by: str = "f1_mean") -> lis
     return [r["approach"] for r in rows if r[by] >= best - margin]
 
 
-def choose(rows: list[dict], margin: float, max_seconds: float) -> dict:
-    """The rule written down before scoring:
+def choose(
+    rows: list[dict],
+    margin: float,
+    max_seconds: float,
+    min_precision: float = 0.80,
+) -> dict:
+    """The rule, written down before scoring:
 
-    1. Only real models can ship (not baselines), and only if one prediction takes less
-    than max_seconds.
+    1. Only real models can ship (not baselines), and only if one prediction takes less than
+    max_seconds.
     2. Top = best mean validation F1. Anything within `margin` of it is tied.
-    3. Among tied: highest cross-source recall. Then the fastest."""
+    3. Among tied: highest cross-source recall but a model's cross-source recall only counts if its
+    validation precision is at least `min_precision` (a model that say "transcript" for everything
+    would otherwise look perfect. Then the fastest.)"""
 
     eligible = [r for r in rows if r["kind"] == "model"]
     fast = [r for r in eligible if r["seconds_per_prediction"] < max_seconds]
@@ -73,14 +80,17 @@ def choose(rows: list[dict], margin: float, max_seconds: float) -> dict:
 
     def order(r):
         cross = r.get("cross_source_recall")
-        return (-(cross if cross is not None else -1.0), r["seconds_per_prediction"])
+        precise = (r.get("precision_mean") or 0.0) >= min_precision
+        credit = cross if (cross is not None and precise) else -1.0
+        return (-credit, r["seconds_per_prediction"])
 
     winner = sorted(pool, key=order)[0]
     why = "highest validation F1"
     if len(tied) > 1:
         why = (
             f"tied within {margin} of the best F1 with {sorted(tied)}; "
-            "broken by cross-source recall then speed"
+            f"broken by cross-source recall (counted only at validation) "
+            f"precision >= {min_precision}), then speed"
         )
     return {"approach": winner["approach"], "tied": tied, "why": why}
 
