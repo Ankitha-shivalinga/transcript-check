@@ -6,8 +6,10 @@ On the Space, MODEL_ROOT and MODEL_VERSION are set as Space variables.
 """
 
 import sys
+import traceback
 
 import gradio as gr
+from PIL import Image
 
 from transcript_check.predictor import InputError, Predictor
 from transcript_check.registry import DamagedModelError, VersionNotFoundError
@@ -28,6 +30,12 @@ def classify(predictor, upload):
         score, seconds = predictor.timed_predict(upload)
     except InputError as err:
         return f"**Could not score this file.** {err}"
+    except Exception:  # never show a traceback to a visitor; keep it in the log
+        traceback.print_exc()
+        return (
+            "**Something went wrong while scoring this file.** "
+            "Please try again with a PNG or JPG of one page."
+        )
     label = predictor.label(score)
     return (
         f"## {label.capitalize()}\n"
@@ -50,6 +58,12 @@ def build_demo(predictor):
     return demo
 
 
+def warm_up(predictor):
+    """Score one blank page so the backbone and OCR load before the first visitor."""
+    seconds = predictor.timed_predict(Image.new("L", (850, 1100), 255))[1]
+    print(f"Warm-up prediction took {seconds:.1f} s", flush=True)
+
+
 def load_predictor():
     """The predictor named by MODEL_ROOT / MODEL_VERSION, or exit with a clear message."""
     try:
@@ -61,4 +75,5 @@ def load_predictor():
 if __name__ == "__main__":
     predictor = load_predictor()
     print(predictor.describe(), flush=True)
+    warm_up(predictor)
     build_demo(predictor).launch(theme=gr.themes.Default(), js=LIGHT_MODE)
