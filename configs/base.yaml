@@ -24,6 +24,7 @@ tie_margin: 0.01
 max_predict_seconds: 5.0
 cross_train_source: synth
 cross_eval_source: merit
+cross_min_precision: 0.80
 
 data:
   images_dir: data/images
