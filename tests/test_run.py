@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 import pytest
 from PIL import Image
-from transcript_check.hf_image import HFImageModel
-from transcript_check.hf_text import HFTextModel
 
 from transcript_check.baselines import MajorityBaseline as Majority
 from transcript_check.cli import cross_source, run
+from transcript_check.hf_image import HFImageModel
+from transcript_check.hf_text import HFTextModel
 
 
 class WordRule:
