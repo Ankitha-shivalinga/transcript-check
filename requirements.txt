@@ -14,3 +14,5 @@ pytesseract==0.3.13
 # P3 (torch / transformers), P4 (gradio) add theirs below
 torch==2.15.0
 transformers==5.27.0
+# P4 (app)
+gradio==6.33.0
