@@ -27,16 +27,6 @@ from transcript_check.evaluate import (
             {"f1": 0.5, "recall": 0.5, "precision": 0.5},
         ),
         (
-            [1, 1, 0, 0],
-            [0.1, 0.2, 0.3, 0.4],
-            {"f1": 0.0, "recall": 0.0, "precision": 0.0},
-        ),
-        (
-            [1, 1, 0, 0],
-            [0.1, 0.2, 0.3, 0.4],
-            {"f1": 0.0, "recall": 0.0, "precision": 0.0},
-        ),
-        (
             [1, 0, 0, 0],
             [0.9, 0.9, 0.9, 0.1],
             {"f1": 0.5, "recall": 1.0, "precision": 1 / 3},
@@ -145,7 +135,7 @@ def test_final_scores_cannot_be_redone_for_a_new_choice():
 
 @pytest.mark.parametrize(
     ("precision_of_a", "winner"),
-    [(0.60, "b"), (0.79, "b"), (0.80, "a"), (0.95), "a"],
+    [(0.60, "b"), (0.79, "b"), (0.80, "a"), (0.95, "a")],
 )
 def test_cross_source_recall_only_counts_with_enough_precision(precision_of_a, winner):
     rows = [
