@@ -140,4 +140,4 @@ def test_cross_source_fits_on_drawn_pages_and_scores_real_pages(p3_cfg, p3_manif
 
 def test_cross_source_skips_when_there_are_no_real_pages(p3_cfg, p3_manifest):
     only_drawn = p3_manifest[p3_manifest["source"] == "synth"]
-    assert cross_source(lambda c: WordRule(), p3_cfg, with_text(only_drawn))
+    assert cross_source(lambda c: WordRule(), p3_cfg, with_text(only_drawn)) is None
