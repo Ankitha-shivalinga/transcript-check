@@ -1,0 +1,10 @@
+source,kind,n,wrong,mean_score,error_rate
+merit,transcript,114,0,0.9999,0.0
+synth,transcript,39,0,0.9907,0.0
+synth,tuition_statement,29,0,1e-04,0.0
+synth,resume,21,0,0.0004,0.0
+synth,cover_letter,17,0,0.0,0.0
+synth,course_registration,14,0,0.0111,0.0
+synth,enrolment_verification,13,0,0.0005,0.0
+synth,invoice,13,0,1e-04,0.0
+synth,school_letter,12,0,0.0004,0.0
