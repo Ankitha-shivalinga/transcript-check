@@ -8,3 +8,5 @@ dependencies:
   - pip:
       - -r requirements.txt
       - -r requirements-dev.txt
+      - torch
+      - transformers
