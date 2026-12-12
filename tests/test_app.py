@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from app import build_demo, classify
+from app import build_demo, classify, warm_up
 from transcript_check.predictor import Predictor
 
 
@@ -57,3 +57,24 @@ def test_missing_version_stops_with_a_clear_message(tmp_path):
     assert done.returncode != 0
     assert "cannot start" in done.stderr and "v9999" in done.stderr
     assert "Traceback" not in done.stderr
+
+
+class BrokenModel:
+    uses_image = True
+    uses_text = False
+
+    def predict_proba(self, df):
+        raise RuntimeError("backbone failed to load")
+
+
+def test_unexpected_error_gives_a_friendly_message(capsys):
+    broken = Predictor(BrokenModel(), {"version": "v0001", "uses_image": True})
+    answer = classify(broken, Image.new("L", (200, 300), 255))
+    assert answer.startswith("**Something went wrong")
+    assert "RuntimeError" not in answer
+    assert "RuntimeError" in capsys.readouterr().err  # kept in the log
+
+
+def test_warm_up_scores_a_blank_page(predictor, capsys):
+    warm_up(predictor)
+    assert "Warm-up prediction took" in capsys.readouterr().out
