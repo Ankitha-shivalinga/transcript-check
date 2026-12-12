@@ -5,7 +5,7 @@ colorFrom: blue
 colorTo: gray
 sdk: gradio
 sdk_version: 6.33.0
-python_version: "3.11"
+python_version: "3.12"
 app_file: app.py
 pinned: false
 license: mit
@@ -81,13 +81,25 @@ for a bad upload, and the message for a missing version.
 
 ## Deployment
 
-The Space runs on free CPU hardware. `packages.txt` installs Tesseract, and `requirements.txt`
-installs the CPU build of torch. To update it:
+The app is live at https://huggingface.co/spaces/amreleraqi09/transcript-check. It runs on the
+free ZeroGPU hardware, which is what Hugging Face gives free Gradio Spaces. The model itself runs
+on CPU; `app.py` only declares one empty `@spaces.GPU` function because that hardware will not
+start without one.
+
+The Space holds `app.py`, `transcript_check/`, `configs/`, `packages.txt` (Tesseract), this README
+and the shipped version under `registry/`. It runs Python 3.12, set in the block at the top of this
+README. One setting differs from the repo, forced by the free hardware: the Space's
+`requirements.txt` pins `torch==2.13.0` (the newest version ZeroGPU accepts) instead of 2.15.0,
+without the CPU-only index. Everything else is pinned to the same versions as here.
+
+To update the Space after a merge, upload the changed files on the Space's Files page, or push:
 
 ```bash
-git remote add space https://huggingface.co/spaces/<user>/transcript-check
+git remote add space https://huggingface.co/spaces/amreleraqi09/transcript-check
 git push space main
 ```
+
+The version that ships is set under Settings > Variables (`MODEL_VERSION`).
 
 ## Checks
 
@@ -99,7 +111,7 @@ python -m pytest
 
 ## Links
 
-- Space: [TODO]
+- Space: https://huggingface.co/spaces/amreleraqi09/transcript-check
 - Demo video: [TODO]
 
 ## Working together
