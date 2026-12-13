@@ -1,0 +1,24 @@
+Transcript Check app check, 2026-12-13
+Space: https://huggingface.co/spaces/amreleraqi09/transcript-check
+Shipped version: v0001 (hf_image_dit), set with the Space variable MODEL_VERSION=v0001
+Space code: main at 32e66e6, plus the Space-only requirements.txt (torch==2.13.0, see README)
+
+1. Line printed on start (Space container log):
+   Transcript Check loaded v0001 (hf_image_dit, reads image, threshold 0.5)
+   Warm-up prediction took 4.9 s
+   (the warm-up scores one blank page so the DiT backbone downloads and loads before the first visitor)
+
+2. Predictions on the Space, uploaded through the page (time shown by the app, inside predict()):
+   data/stub/images/x0007.png (drawn transcript, stub row in the test split, label 1)
+     run 1 -> Transcript, score 0.991, 2.68 s  (first request after start)
+     run 2 -> Transcript, score 0.991, 0.09 s
+     run 3 -> Transcript, score 0.991, 0.06 s
+   data/stub/images/x0014.png (tuition statement, a hard negative, label 0)
+     run 1 -> Not a transcript, score 0.000, 0.06 s
+   Slowest run is 2.68 s: under the 5 s limit. The image model needs no OCR.
+
+3. Bad input (cover_letter.txt, a text file, uploaded on the Space):
+   **Could not score this file.** cover_letter.txt is not an image. Please upload a PNG or JPG of one page.
+
+4. Missing version (MODEL_VERSION=v9999 python app.py, run from a clone of main):
+   Transcript Check cannot start: Version v9999 is not in registry. Available versions: v0001.
