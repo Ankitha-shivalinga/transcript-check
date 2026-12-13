@@ -83,9 +83,9 @@ The chosen model is far better than both baselines on the test rows. The keyword
 
 ## Deployment
 
-**Which version ships.** The app serves one saved version from `registry/`: `[v000N]`, the
-`[hf_image_dit]` model chosen by the full run (see `reports/final.json`). Its model card is
-`registry/[v000N]/MODEL_CARD.md`. Every version folder holds three files: the model
+**Which version ships.** The app serves one saved version from `registry/`: `v0001`, the
+DiT image model (`hf_image_dit`) chosen by the full run (see `reports/final.json`). Its model card is
+`registry/v0001/MODEL_CARD.md`. Every version folder holds three files: the model
 (`model.joblib`), `metadata.json` (settings, data fingerprint, scores, library versions) and the
 model card. For the image model we save only the small logistic-regression head. The DiT backbone
 is not copied into the repository; it is downloaded from Hugging Face the first time the app starts.
@@ -98,7 +98,7 @@ git clone https://github.com/Ankitha-shivalinga/transcript-check.git
 cd transcript-check
 conda env create -f environment.yml
 conda activate transcript-check
-MODEL_VERSION=[v000N] python app.py      # then open http://127.0.0.1:7860
+MODEL_VERSION=v0001 python app.py      # then open http://127.0.0.1:7860
 ```
 
 `MODEL_ROOT` (default `registry`) and `MODEL_VERSION` (default: the newest version) choose what
@@ -118,13 +118,13 @@ stops with one line that lists the versions it found instead of a traceback. A b
 file, a file that is not an image, an image smaller than 64 pixels) gets a plain message, and so
 does any other error during scoring; the details go to the log only.
 
-**Speed.** One upload takes `[x.xx]` seconds on the Space's free CPU after the first request,
-OCR included, against our limit of 5 seconds. On validation rows the evaluation measured
-`[0.478]` seconds per prediction for this model. The first request after the Space wakes up is
-slower because the backbone loads; the app scores one blank page at start-up so that this wait
-happens before the first visitor. The full record is in `reports/app_check.txt`: the line the
-app prints on start, one prediction with its time, the message for a bad upload and the message
-for a missing version.
+**Speed.** On the Space, the first upload after start took 2.68 seconds and the next ones took
+0.06 to 0.09 seconds, against our limit of 5 seconds. The image model needs no OCR. On a laptop
+CPU the evaluation measured 0.41 seconds per upload (`reports/results.csv`). When the Space starts,
+the app scores one blank page so the backbone downloads and loads before the first visitor; that
+warm-up took 4.9 seconds. The full record is in `reports/app_check.txt`: the line the app prints on
+start, the predictions with their times, the message for a bad upload and the message for a
+missing version.
 
 **Limits of the deployment.** The free Space sleeps after a period without visitors, so the first
 visit can take up to a minute while it restarts. The app accepts one page at a time and does not

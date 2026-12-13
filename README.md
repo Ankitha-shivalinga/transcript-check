@@ -15,7 +15,7 @@ license: mit
 
 Space: https://huggingface.co/spaces/amreleraqi09/transcript-check
 Video: [TODO: link, checked in a private window]
-Model card: [TODO: `registry/v000N/MODEL_CARD.md` of the shipped version]
+Model card: `registry/v0001/MODEL_CARD.md` (the shipped version)
 
 AIGC 5005 Final Project (Capstone Feasibility Prototype), team Insight Flow AI.
 
@@ -88,7 +88,7 @@ so no template is in two splits: train 687, validation 272, test 241. The model 
 
 ## Experiments
 
-[TODO P3: what we compared, the numbers, and which model won.] We compared two baselines (majority
+We compared two baselines (majority
 class, keyword rule) with three models: TF-IDF + logistic regression on OCR text, a frozen DiT image
 model with a logistic-regression head, and a frozen MiniLM text model with the same head. Each runs
 on seeds 42, 43 and 44. The choice rule was written before any scoring (CHOICE_RULE.md): best mean
@@ -96,12 +96,18 @@ validation F1 for the transcript class, anything within 0.01 is tied, ties go to
 cross-source recall (only if validation precision is at least 0.80), then to the faster model. The
 test rows are scored once, for the chosen model only. Results are in `reports/results.csv`.
 
+The three models tied at validation F1 1.000 (keyword rule 0.919, majority 0.000). The DiT image
+model won on cross-source recall (0.206, against 0.120 for MiniLM and 0.000 for the classical
+model) and is also the fastest (0.41 s per upload). On the 241 test pages, scored once, it reached
+F1 0.996 with no false alarms and one missed transcript. Details and two error-analysis findings
+are in REPORT.md.
+
 ## Versions
 
 `registry/` holds one folder per saved version (`v0001`, `v0002`, ...), each with `model.joblib`,
 `metadata.json` and `MODEL_CARD.md`. Saving never overwrites a folder, and loading checks the model
 file against the SHA-256 in `metadata.json`, so an edited or damaged file is refused. The version
-that ships is [TODO: v000N], named in `reports/final.json`. Load only the versions in this
+that ships is `v0001` (the DiT image model), named in `reports/final.json`. Load only the versions in this
 repository; do not load model files that someone sends you. For the Hugging Face models only the
 small logistic-regression head is saved; the backbone is downloaded when the app starts.
 
@@ -159,8 +165,8 @@ classical model and tracking (`test_config.py`, `test_ocr.py`, `test_baselines.p
 - Every page is synthetic, from one public set and our own drawings, with one split. Scores on real
   uploads may be lower.
 - The label comes from how each page was made, not from a person checking it.
-- [TODO P3: cross-source recall of the shipped model, from `reports/final.json`.] Trained on drawn
-  pages only, a model can miss a transcript layout it has not seen.
+- Trained on drawn pages only, the shipped model recognised 21% of the MERIT transcripts
+  (cross-source recall 0.206 in `reports/final.json`), so it can miss a transcript layout it has not seen.
 - It does not check authenticity or forgery, and it reads English pages only.
 - The free Space sleeps when no one uses it, so the first visit can take a minute.
 
