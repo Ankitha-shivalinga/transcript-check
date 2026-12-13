@@ -151,7 +151,7 @@ the capstone.]
 
 **What to build next.**
 
-1. Score the current model on real, redacted Student-type uploads before training anything new.This is the first number that says how it behaves on real files.
+1. Score the current model on real, redacted Student-type uploads before training anything new. This is the first number that says how it behaves on real files.
 2. Make the split harder: group MERIT pages by school so no school is in two splits, and keep the cross-source check (train on one source, score on the other) as a standard result.
 3. Add more varied pages: scans, photos taken with a phone, stamps, signatures and multi-column layouts, for both transcripts and look-alike documents.
 4. Keep the image model as the main path, because it is the fastest (0.41 s) and does not need OCR. Fine-tune it only if the frozen version stays below the target on real samples.
@@ -178,3 +178,4 @@ the capstone.]
   `sentence-transformers/all-MiniLM-L6-v2` on Hugging Face.
 - [TODO all: AI assistants used, and anything else we did not write.]
 - [P2] AI assistants: Team collaboration plan and setup guide and P2's code(methodologies to be covered for the first time such as OCR, some codes)and reviewed by Yule Kwon.
+- - [P3] Used an AI Assistant to create a guided checklist, provide code for evaluation, and CLI, and troubleshoot and debug coding errors. All code was reviewed and debugged by Gurleen Sran.
