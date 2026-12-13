@@ -5,12 +5,20 @@ file in this repository (`reports/`, `registry/`, DATA.md).
 
 ## Summary
 
-[TODO P2, written last: the verdict (feasible, feasible with conditions, or not feasible as stated)
-in three sentences with the key numbers.]
+**Verdict: not feasible as stated.** The chosen model (DiT image model with a small logistic-regression head) scored F1 1.000 on validation and 0.996 on the 241 test pages, with one missed transcript and no false alarms, in 0.41 seconds per upload. It also beat the keyword rule on the hard negatives (F1 1.000 against 0.919). But when it was trained on our drawn pages only, it
+recognised 21% of the MERIT transcripts, against 64% for the keyword rule. SCOPE.md names this case, a model trained on drawn pages that falls apart on MERIT pages, as "not feasible as stated".
+The idea is worth continuing in the capstone only if a model reaches the SCOPE target on real, sponsor-approved samples.
 
 ## Problem and capstone link
 
-[TODO P2]
+A membership coordinator at HRPA receives applications with uploaded supporting documents. Before reviewing an application, the coordinator opens every file by hand to check whether it is a transcript or something else, such as a school letter, a course registration or a résumé.
+Transcript Check gives each uploaded page a score from 0 to 1, so the coordinator can open the likely transcripts first and ask for a resubmission when a file is clearly something else. A person still makes every decision.
+
+A missed transcript costs more than a false alarm: it can lead to a wrong request to resubmit, which delays the application. A false alarm costs a few seconds. So recall on the transcript class matters
+most, and SCOPE.md sets the target at recall of at least 0.90 with precision of at least 0.80.
+
+HRPA has four registration types. In the Student type, applicants submit a course registration, a school letter or an unofficial transcript. This project covers only the Student type and only the
+question "is this page a transcript?". It does not check whether a transcript is authentic. We expect to explore that in the capstone.
 
 ## Data availability and quality
 
@@ -139,7 +147,22 @@ the capstone.]
 
 ## Plan for the capstone
 
-[TODO P2: what to build next, what data to ask for, what result would change the verdict.]
+**What we learned.** Our data is too uniform to separate the models. Three different models scored F1 1.000 on validation, and when we shuffled the training labels the classical model's F1 dropped to between 0.26 and 0.64, so the perfect score comes from easy data, not from a bug. The classical model's top words are course codes from our page generator, which explains its 0% recall on MERIT pages it had not seen.
+
+**What to build next.**
+
+1. Score the current model on real, redacted Student-type uploads before training anything new. This is the first number that says how it behaves on real files.
+2. Make the split harder: group MERIT pages by school so no school is in two splits, and keep the cross-source check (train on one source, score on the other) as a standard result.
+3. Add more varied pages: scans, photos taken with a phone, stamps, signatures and multi-column layouts, for both transcripts and look-alike documents.
+4. Keep the image model as the main path, because it is the fastest (0.41 s) and does not need OCR. Fine-tune it only if the frozen version stays below the target on real samples.
+
+**Data to ask HRPA for.** 100 to 200 redacted Student-type uploads, with both transcripts and the other two accepted documents (course registrations and school letters), each labelled by a staff member. We also need to know which file formats applicants upload (PDF, phone photo, scan) and how many pages a file usually has.
+
+**What would change the verdict.**
+
+- **Feasible:** recall of at least 0.90 at precision of at least 0.80 on the real samples, with no training on them.
+- **Feasible with conditions:** the same target is reached only after training on HRPA's samples. Then HRPA must keep supplying new samples as document formats change.
+- **Not feasible:** recall stays near today's 21% on real samples. Then the keyword rule plus a person checking each file is the better option.
 
 ## Team and sources
 
@@ -154,3 +177,5 @@ the capstone.]
 - Pretrained models: `microsoft/dit-base-finetuned-rvlcdip` and
   `sentence-transformers/all-MiniLM-L6-v2` on Hugging Face.
 - [TODO all: AI assistants used, and anything else we did not write.]
+- [P2] AI assistants: Team collaboration plan and setup guide and P2's code(methodologies to be covered for the first time such as OCR, some codes)and reviewed by Yule Kwon.
+- - [P3] Used an AI Assistant to create a guided checklist, provide code for evaluation, and CLI, and troubleshoot and debug coding errors. All code was reviewed and debugged by Gurleen Sran.

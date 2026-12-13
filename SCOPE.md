@@ -9,9 +9,9 @@ Four members, own problem, built to pitch to HRPA (Human Resources Professionals
 | Member | GitHub username | Part |
 | --- | --- | --- |
 | Ankitha Shivalinga | Ankitha-shivalinga | P1 Data and scope: SCOPE.md, DATA.md, `data.py`, `synth.py`, data tests |
-| Gurleen Sran | srangurleen-cnd | [TODO: P2, P3 or P4] |
+| Gurleen Sran | srangurleen-cnd | P3 Hugging Face models, evaluation, CLI |
 | Yule Kwon | yule-k | P2 Config, tracking, baselines, classical model: `config.py`, `tracking.py`, `ocr.py`, `baselines.py`, `classical.py` and their tests |
-| Amr Mohamed | [TODO] | [TODO: P2, P3 or P4] |
+| Amr Mohamed | amr7772 | P4 Registry, model card, predictor, app, deployment |
 
 ## Problem and user
 
