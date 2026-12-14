@@ -14,7 +14,7 @@ license: mit
 # Transcript Check: is this document a transcript?
 
 Space: https://huggingface.co/spaces/amreleraqi09/transcript-check
-Video: [TODO: link, checked in a private window]
+Video: https://humberital-my.sharepoint.com/:v:/r/personal/n10012818_humber_ca/_layouts/15/stream.aspx?id=%2Fpersonal%2Fn10012818_humber_ca%2FDocuments%2FShared%20Link%2FIF_transcript_check_Demo_final.mp4&share=cQrZ42h_sy9mTrECA20Gqv66EgUCcLui627JOuFpmq0N8B2RKw
 Model card: `registry/v0001/MODEL_CARD.md` (the shipped version)
 
 AIGC 5005 Final Project (Capstone Feasibility Prototype), team Insight Flow AI.
