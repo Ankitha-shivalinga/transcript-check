@@ -22,7 +22,27 @@ question "is this page a transcript?". It does not check whether a transcript is
 
 ## Data availability and quality
 
-[TODO P1]
+**What we could get.** Real transcripts identify a person, and no HRPA files could be used, so every page is synthetic. We used two sources, both public or made by us:
+
+| Source | Pages | Label | Licence |
+|---|---|---|---|
+| MERIT (`de-Rodrigo/merit`, `en-digital-seq`), synthetic school grade reports | 400 | transcript | MIT |
+| Drawn by our script (`synth.py`) with invented names, schools and courses | 200 | transcript | our own |
+| Drawn by our script: school letters, course registrations, enrolment verifications, tuition statements (hard negatives, 360) and résumés, cover letters, invoices (easy negatives, 240) | 600 | not a transcript | our own |
+
+That gives 1,200 single-page images, 600 of each class. `python -m transcript_check.data` downloads the MERIT pages (no login needed), draws the rest and writes `data/manifest.csv`. No images are committed. Every page is grey scale and resized to 1,400 pixels on the long side, so colour and page size give no clue to the source or label.
+
+**How the label is defined.** The label comes from how a page was built, not from a person checking it. MERIT pages are grade reports, so they are transcripts. A drawn page is a transcript when its kind is `transcript`. A transcript is any record that lists courses with a grade for each, whatever its title. Some drawn transcripts are titled "Grade Report" or "Statement of Grades", and many hard negatives mention a GPA or list courses without grades. The label is exact for these pages. How well it carries over to real uploads is unknown.
+
+**Split.** The split is made once with seed 42, stratified by label and source, and grouped by `group_id` (one school template), so a template never appears in two splits: train 687, validation 272, test 241. That is 57/23/20 rather than exactly 60/20/20, because whole groups must stay together. MERIT does not name the school. A first grouping that used each page's subject list put every MERIT page in a group of its own, because subjects change from student to student. We replaced it before any model was trained with the grade format and the school years a page covers, which gives 10 MERIT groups of 27 to 82 pages. These groups stand in for school templates. They are not a true school ID, so pages from one school may still sit in both train and test.
+
+**Quality checks.** No missing values and no duplicate IDs. The data script refuses a manifest with an unknown label or split, or with one group in two splits, and 48 tests check the split sizes, both labels in every split, no group leakage and a stable fingerprint. The data fingerprint `effd1e99c56a…c656c9e` is the same in DATA.md, `reports/final.json` and the shipped model's metadata, so the results above come from this exact data.
+
+**What the data cannot show.**
+- **Drawn pages are too uniform.** They are plain text on a blank page in three layouts, while MERIT pages have logos, stamps and shaded headers. This is the gap behind the 21% cross-source recall.
+- **Some formats are missing entirely:** scans, phone photos, handwriting, multi-page PDFs, other languages, and the international transcripts that matter for HRPA's internationally educated applicants.
+- **The test split covers one MERIT grade format.** The 75 MERIT test pages all use plain-number grades. Letter-plus-number grades are only in train and validation, so the test score says nothing about that format.
+- **No personal information.** All names, student numbers and schools are invented.
 
 ## Approach and why
 
@@ -133,14 +153,12 @@ real personal documents and to treat the score as a first check, not a decision.
 
 ## Technical risks that remain
 
-[TODO P1: a table of evidence, likelihood, damage and what we do in the first three weeks of
-the capstone.]
-
 | Risk | Evidence | Likelihood / damage | In the first weeks of the capstone |
 |---|---|---|---|
 | Models trained on drawn pages do not recognise other transcript formats | Cross-source recall 0.21 (DiT), 0.12 (MiniLM), 0.00 (classical) against 0.64 for the keyword rule; drawn pages are plain text on a blank sheet, while MERIT pages have stamps, signatures and shaded headers | High / High | Ask the sponsor for approved, redacted real samples and train on them |
 | Validation is too easy, so scores say little | F1 1.000 for three different models; no validation errors | High / Medium | Add harder negatives and score them separately |
-| The test score may be inflated by shared MERIT school names | MERIT school names appear in both train and test (P1's note); test F1 0.996 against cross-source recall 0.21 | High / Medium | Regroup by school before trusting any test score |
+| The test score may be inflated by shared MERIT schools | MERIT does not name the school, so pages are grouped by grade format and school years as a stand-in; pages from one school may still be in train and test. Test F1 0.996 against cross-source recall 0.21 | High / Medium | Regroup by school before trusting any test score |
+| Labels come from how pages were made, not from a person | Every label is set by the data script; no staff member has labelled a real upload | High / High | Have HRPA staff label the sample uploads, and score the current model on them first |
 | One small validation set and deterministic models | 272 validation pages; seeds give identical scores | Medium / Medium | Use grouped cross-validation |
 | Text approaches depend on OCR | Text approaches take about 1.2 to 1.4 s per upload against 0.41 s for the image model | Medium / Low | Prefer the image path, or cache OCR |
 | First request on the Space downloads a large model | The backbone is not stored in the registry; it downloads on first use. The app warms it up at start-up but a Space that has been asleep downloads it again | Medium / Low | Keep the space awake for the demo or use a smaller backbone |
@@ -176,6 +194,6 @@ the capstone.]
 - MERIT dataset, `de-Rodrigo/merit` on Hugging Face, MIT licence.
 - Pretrained models: `microsoft/dit-base-finetuned-rvlcdip` and
   `sentence-transformers/all-MiniLM-L6-v2` on Hugging Face.
-- [TODO all: AI assistants used, and anything else we did not write.]
+- [P1] AI assistants: Claude (Anthropic) drafted `synth.py`, `data.py`, `tests/test_data.py`, the first drafts of SCOPE.md and DATA.md, and this report's data section. Ankitha Shivalinga ran every step, checked the results and reviewed all of it.
 - [P2] AI assistants: Team collaboration plan and setup guide and P2's code(methodologies to be covered for the first time such as OCR, some codes)and reviewed by Yule Kwon.
-- - [P3] Used an AI Assistant to create a guided checklist, provide code for evaluation, and CLI, and troubleshoot and debug coding errors. All code was reviewed and debugged by Gurleen Sran.
+- - [P3] Used AI assistance to troubleshoot and resolve coding errors encountered during the project. AI support was used to clarify errors and suggest corrections, while I reviewed and implemented the necessary changes to ensure the code worked as expected.
